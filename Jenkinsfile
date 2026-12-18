@@ -13,19 +13,19 @@ pipeline {
         }
 
       
-        stage('3. Build Fresh Docker Image') {
+        stage('2. Build Fresh Docker Image') {
             steps {
                 sh 'docker build --no-cache -t ${IMAGE_NAME} .'
             }
         }
 
-        stage('4. Load Image into Minikube') {
+        stage('3. Load Image into Minikube') {
             steps {
                 sh 'minikube image load ${IMAGE_NAME}'
             }
         }
 
-        stage('5. Deploy & Wait for Pod') {
+        stage('4. Deploy & Wait for Pod') {
             steps {
                 sh '''
                 kubectl apply -f ecom-k8s.yaml
